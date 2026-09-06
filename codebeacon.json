@@ -1,0 +1,5 @@
+{
+  "specDir": "_Specifications",
+  "srcDirs": ["scripts", "tests"],
+  "exclude": ["**/node_modules/**"]
+}

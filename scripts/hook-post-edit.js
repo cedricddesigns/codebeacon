@@ -31,10 +31,12 @@ try { payload = JSON.parse(readStdin() || '{}'); } catch { /* ignore malformed i
 const editedFile = payload.tool_input && (payload.tool_input.file_path || payload.tool_input.notebook_path);
 const start = editedFile ? path.dirname(editedFile) : (process.env.CLAUDE_PROJECT_DIR || payload.cwd || process.cwd());
 const root = findRoot(start) || (process.env.CLAUDE_PROJECT_DIR && findRoot(process.env.CLAUDE_PROJECT_DIR));
+// RULE HOOK_01: the hook is silent (exit 0) unless a codebeacon.json is found above the edited file or the project dir
 if (!root) process.exit(0);
 
 const lines = [];
 const code = run(root, { log: m => lines.push(m) });
+// RULE HOOK_02: on violations the report goes to stderr with exit 2 so Claude sees it; setup errors stay silent
 if (code === 1) {
   process.stderr.write('[codebeacon] beacon violations after your edit (see codebeacon.org manifesto):\n' + lines.join('\n') + '\n');
   process.exit(2);

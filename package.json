@@ -8,7 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/check_beacons.test.js",
+    "test": "node --test tests/check_beacons.test.js tests/hook.test.js && node scripts/check_beacons.js",
     "lint": "node scripts/check_beacons.js"
   }
 }

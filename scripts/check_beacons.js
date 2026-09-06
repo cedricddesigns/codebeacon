@@ -5,8 +5,8 @@
  * Zero dependency, Node >= 18. Copy it into your repo: tooling must never be
  * essential to use beacons, but CI can enforce them.
  *
- * Checks:
- *   FORMAT   — "// RULE ID: description" / "// HOWTO [Group:] description"
+ * Checks (rules CHECK_* in _Specifications/CHECK.md of the codebeacon repository):
+ *   FORMAT   — id types: "TYPE ID: description"; free types: "TYPE [Group:] description"
  *   ORPHAN   — every RULE/TEST id must exist as a "## ID" heading in the spec dir
  *   UNIQUE   — a given beacon appears once (id per type; full text for HOWTO)
  *   COVERAGE — every spec id has exactly one RULE beacon in source
@@ -29,8 +29,9 @@ const DEFAULT_CONFIG = {
     '.java', '.kt', '.cs', '.py', '.rb', '.go', '.rs', '.c', '.cpp', '.h', '.hpp', '.swift', '.m',
     '.sql', '.sh', '.ps1', '.bat', '.razor', '.xaml', '.xml', '.yml', '.yaml', '.tf', '.lua', '.dart'],
   exclude: ['**/node_modules/**', '**/.git/**', '**/dist/**', '**/build/**', '**/bin/**', '**/obj/**',
-    '**/vendor/**', '**/bak/**', '**/bak_copy/**', '**/*.min.js'],
-  markers: ['//', '#', '--', '<!--', '/*', '*', ';', "'"],
+    '**/vendor/**', '**/bak/**', '**/bak_copy/**', '**/*.min.js', '**/check_beacons.js'],
+  // "'" (VB) is not a default marker: it would turn string literals into beacons. Add it per project.
+  markers: ['//', '#', '--', '<!--', '/*', '*', ';'],
   // "id" types carry a business rule identifier, "free" types carry an optional group + description
   types: { HOWTO: 'free', RULE: 'id', TEST: 'id' },
   coverageType: 'RULE',
@@ -93,8 +94,10 @@ function loc(b) {
 /** {id: specFilePath} for every "##+ ID" heading in top-level *.md files of specDir. */
 function findSpecRules(specDir, idPattern) {
   const rules = {};
+  // RULE CHECK_SPEC_01: a spec id is a level-2+ Markdown heading "## ID" or "### ID — title"
   const heading = new RegExp('^#{2,}\\s+(' + idPattern + ')(?=[\\s:—–-]|$)');
   let files;
+  // RULE CHECK_SPEC_02: only top-level *.md files of specDir define ids; subfolders hold translations
   try { files = fs.readdirSync(specDir).filter(f => f.toLowerCase().endsWith('.md')).sort(); } catch { return rules; }
   for (const f of files) {
     const full = path.join(specDir, f);
@@ -109,6 +112,7 @@ function findSpecRules(specDir, idPattern) {
 
 /** [{file, line, type, rest, raw}] for every beacon line under config.srcDirs (relative to root). */
 function findBeacons(root, config) {
+  // RULE CHECK_SCAN_01: a beacon line is a comment marker, optional spaces, a configured type, then the rest
   const re = beaconRegExp(config);
   const excludes = config.exclude.map(globToRegExp);
   const specRel = toPosix(path.relative(root, path.resolve(root, config.specDir)));
@@ -121,6 +125,7 @@ function findBeacons(root, config) {
       if (seen.has(rel)) continue;
       seen.add(rel);
       if (!exts.has(path.extname(rel).toLowerCase())) continue;
+      // RULE CHECK_SCAN_02: only listed extensions are scanned; specDir and exclude globs are skipped
       if (rel === specRel || rel.startsWith(specRel + '/')) continue;
       if (excludes.some(x => x.test(rel))) continue;
       let text;
@@ -147,7 +152,9 @@ function checkFormat(beacons, config) {
   for (const b of beacons) {
     const kind = config.types[b.type];
     let ok;
+    // RULE CHECK_FORMAT_01: id types read "TYPE ID: description" with an uppercase id and a non-empty description
     if (kind === 'id') ok = idForm.test(b.rest);
+    // RULE CHECK_FORMAT_02: free types need a description that does not start with another comment marker
     else ok = b.rest.length > 0 && !startsWithMarker.test(b.rest);
     if (!ok) {
       const expected = kind === 'id' ? `// ${b.type} ID: description` : `// ${b.type} [Group:] description`;
@@ -162,6 +169,7 @@ function checkOrphans(beacons, specRules, config) {
   for (const b of beacons) {
     if (config.types[b.type] !== 'id') continue;
     const id = extractId(b.rest, config);
+    // RULE CHECK_ORPHAN_01: an id-type beacon must reference an id defined in the spec folder
     if (id && !(id in specRules)) errors.push(`${loc(b)}: [ORPHAN] ${b.type} ${id} is not defined in any spec file`);
   }
   return errors;
@@ -174,8 +182,10 @@ function checkUniqueness(beacons, config) {
     if (config.types[b.type] === 'id') {
       const id = extractId(b.rest, config);
       if (!id) continue;
+      // RULE CHECK_UNIQUE_01: one beacon per (type, id); a RULE and a TEST may share an id
       key = b.type + ' ' + id;
     } else {
+      // RULE CHECK_UNIQUE_02: free-type beacons are unique by text, ignoring case and spacing
       key = b.type + ' ' + b.rest.toLowerCase().replace(/\s+/g, ' ');
     }
     if (!groups.has(key)) groups.set(key, []);
@@ -199,6 +209,7 @@ function checkCoverage(beacons, specRules, config) {
     if (id) covered.add(id);
   }
   const errors = [];
+  // RULE CHECK_COVERAGE_01: every spec id needs a beacon of coverageType (RULE by default); TEST does not count
   for (const id of Object.keys(specRules).sort()) {
     if (!covered.has(id)) {
       errors.push(`[COVERAGE] ${id} defined in ${path.basename(specRules[id])} has no ${config.coverageType} beacon in source`);
@@ -213,6 +224,7 @@ function loadConfig(root, configFile) {
   const file = configFile ? path.resolve(root, configFile) : path.join(root, 'codebeacon.json');
   let user = {};
   if (fs.existsSync(file)) user = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // RULE CHECK_CONFIG_01: each codebeacon.json key replaces the default wholesale (arrays are not merged)
   return { ...DEFAULT_CONFIG, ...user, types: { ...(user.types || DEFAULT_CONFIG.types) } };
 }
 
@@ -222,6 +234,7 @@ function run(root, opts = {}) {
   let config;
   try { config = loadConfig(root, opts.configFile); } catch (e) { log(`ERROR: cannot read config: ${e.message}`); return 2; }
   const specDir = path.resolve(root, config.specDir);
+  // RULE CHECK_CONFIG_02: a missing spec folder or unreadable config is a setup error, exit code 2
   if (!fs.existsSync(specDir)) {
     log(`ERROR: spec directory not found: ${config.specDir} (create it, or set "specDir" in codebeacon.json)`);
     return 2;
@@ -234,6 +247,7 @@ function run(root, opts = {}) {
     ...checkUniqueness(beacons, config),
     ...checkCoverage(beacons, specRules, config),
   ];
+  // RULE CHECK_REPORT_01: one "file:line: [CHECK] message" per violation, exit 1; "OK ..." and exit 0 when clean
   for (const e of errors) log(e);
   const ruleCount = Object.keys(specRules).length;
   if (errors.length) {

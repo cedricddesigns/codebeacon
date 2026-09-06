@@ -49,6 +49,7 @@ Nécessite Node >= 18 (déjà requis par Claude Code).
 | Hook `PostToolUse` | Après chaque Edit/Write dans un projet qui possède un `codebeacon.json`, relance le vérificateur et renvoie les violations à Claude. Silencieux sinon. |
 | `scripts/check_beacons.js` | Le vérificateur. À copier dans votre dépôt (`/codebeacon:init` le fait). |
 | `templates/` | `codebeacon.json`, README de specs, jobs CI, réglages VS Code. |
+| `_Specifications/` | Les règles que le code de ce dépôt implémente (voir plus bas). |
 
 ## Le vérificateur
 
@@ -74,7 +75,7 @@ Configuration, `codebeacon.json` à la racine du dépôt (toutes les clés sont 
   "srcDirs": ["."],
   "extensions": [".js", ".ts", ".java", ".cs", ".php", ".py", ".html", "..."],
   "exclude": ["**/node_modules/**", "**/dist/**", "**/*.min.js"],
-  "markers": ["//", "#", "--", "<!--", "/*", "*", ";", "'"],
+  "markers": ["//", "#", "--", "<!--", "/*", "*", ";"],
   "types": { "HOWTO": "free", "RULE": "id", "TEST": "id" },
   "coverageType": "RULE",
   "idPattern": "[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+"
@@ -85,6 +86,19 @@ Configuration, `codebeacon.json` à la racine du dépôt (toutes les clés sont 
 description). Ajoutez les vôtres, par exemple `"REGLE": "id"` pour une équipe française ou `"PROMPT": "free"`.
 Les traductions des specs vont dans un sous-dossier de `specDir` (par exemple `fr/`) : seuls les
 fichiers de premier niveau définissent les IDs, les mêmes titres peuvent donc être repris dans la traduction.
+
+Notes sur les valeurs par défaut : une clé définie remplace la valeur par défaut en bloc (listez
+toutes les exclusions voulues). `**/check_beacons.js` est exclu par défaut pour qu'une copie du
+vérificateur ne propage jamais les IDs de règles de ce dépôt dans le vôtre. `'` (Visual Basic) n'est
+pas un marqueur par défaut car il transformerait les chaînes littérales en balises : l'ajouter à
+`markers` pour un projet VB.
+
+## Ce dépôt suit son propre manifeste
+
+Le vérificateur et le hook portent des balises `// RULE CHECK_*` / `// RULE HOOK_*`, les tests les
+balises `// TEST` correspondantes, et les règles sont rédigées dans [_Specifications/](_Specifications/)
+(français : [_Specifications/fr/](_Specifications/fr/)). `npm test` lance les tests unitaires, puis le
+vérificateur sur ce dépôt. Il sert aussi d'exemple concret de code lié à ses spécifications.
 
 ## Fichiers de spec
 

@@ -1,0 +1,9 @@
+stages:
+  - test
+
+# Unit tests, then the checker on this repository itself (codebeacon.org manifesto).
+test:
+  stage: test
+  image: node:20-alpine
+  script:
+    - npm test

@@ -48,6 +48,7 @@ Requires Node >= 18 (already required by Claude Code).
 | Hook `PostToolUse` | After every Edit/Write in a project that has a `codebeacon.json`, re-runs the checker and feeds violations back to Claude. Silent otherwise. |
 | `scripts/check_beacons.js` | The checker. Copy it into your repo (`/codebeacon:init` does it). |
 | `templates/` | `codebeacon.json`, spec README, CI jobs, VS Code settings. |
+| `_Specifications/` | The rules this repository's own code implements (see below). |
 
 ## The checker
 
@@ -73,7 +74,7 @@ Configuration, `codebeacon.json` at the repository root (every key optional):
   "srcDirs": ["."],
   "extensions": [".js", ".ts", ".java", ".cs", ".php", ".py", ".html", "..."],
   "exclude": ["**/node_modules/**", "**/dist/**", "**/*.min.js"],
-  "markers": ["//", "#", "--", "<!--", "/*", "*", ";", "'"],
+  "markers": ["//", "#", "--", "<!--", "/*", "*", ";"],
   "types": { "HOWTO": "free", "RULE": "id", "TEST": "id" },
   "coverageType": "RULE",
   "idPattern": "[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+"
@@ -84,6 +85,18 @@ Configuration, `codebeacon.json` at the repository root (every key optional):
 description). Add your own, e.g. `"REGLE": "id"` for a French team or `"PROMPT": "free"`.
 Translations of the specs go in a subfolder of `specDir` (for example `fr/`): only top-level
 files define rule IDs, so the same headings can be repeated in the translation.
+
+Notes on the defaults: a key you set replaces the default wholesale (list every exclusion you
+want). `**/check_beacons.js` is excluded by default so a copy of the checker never leaks this
+repository's own rule IDs into yours. `'` (Visual Basic) is not a default marker because it
+would turn string literals into beacons: add it to `markers` for a VB project.
+
+## This repository follows its own manifesto
+
+The checker and the hook carry `// RULE CHECK_*` / `// RULE HOOK_*` beacons, the tests carry the
+matching `// TEST` beacons, and the rules are written in [_Specifications/](_Specifications/)
+(French: [_Specifications/fr/](_Specifications/fr/)). `npm test` runs the unit tests, then the
+checker on this repository. It doubles as a worked example of a spec-bound codebase.
 
 ## Spec files
 
