@@ -1,0 +1,5 @@
+{
+  "specDir": "_Specifications",
+  "srcDirs": ["."],
+  "exclude": ["**/node_modules/**", "**/.git/**", "**/dist/**", "**/build/**", "**/bin/**", "**/obj/**", "**/vendor/**", "**/*.min.js"]
+}

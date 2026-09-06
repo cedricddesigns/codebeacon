@@ -1,0 +1,6 @@
+# Code beacons conformity (codebeacon.org manifesto): format, orphans, uniqueness, coverage.
+lint:beacons:
+  stage: lint
+  image: node:20-alpine
+  script:
+    - node _Specifications/check_beacons.js

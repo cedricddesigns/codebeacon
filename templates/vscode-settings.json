@@ -1,0 +1,9 @@
+{
+  "todohighlight.isEnable": true,
+  "todohighlight.keywords": [
+    { "text": "RULE [A-Z][A-Z0-9_]+:", "color": "#1a1a1a", "backgroundColor": "#FFA500", "fontWeight": "bold", "isWholeLine": false },
+    { "text": "TEST [A-Z][A-Z0-9_]+:", "color": "#1a1a1a", "backgroundColor": "#7FDBFF", "fontWeight": "bold", "isWholeLine": false },
+    { "text": "HOWTO ", "color": "#1a1a1a", "backgroundColor": "#B8E986", "fontWeight": "bold", "isWholeLine": false }
+  ],
+  "todohighlight.exclude": ["**/node_modules/**", "**/dist/**", "**/build/**"]
+}

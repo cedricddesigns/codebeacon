@@ -1,0 +1,14 @@
+{
+  "name": "codebeacon",
+  "version": "1.0.0",
+  "description": "Code beacons (codebeacon.org): zero-dependency checker and Claude Code plugin",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/check_beacons.test.js",
+    "lint": "node scripts/check_beacons.js"
+  }
+}

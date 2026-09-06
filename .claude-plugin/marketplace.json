@@ -1,0 +1,18 @@
+{
+  "name": "codebeacon",
+  "owner": {
+    "name": "Cedric (ceddup)"
+  },
+  "plugins": [
+    {
+      "name": "codebeacon",
+      "description": "Place, audit and lint code beacons (codebeacon.org manifesto).",
+      "source": "./",
+      "category": "development",
+      "homepage": "https://codebeacon.org"
+    }
+  ],
+  "metadata": {
+    "description": "Code beacons for Claude Code: searchable HOWTO / RULE / TEST comments bound to specifications, with a zero-dependency checker."
+  }
+}

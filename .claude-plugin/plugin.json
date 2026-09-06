@@ -1,0 +1,20 @@
+{
+  "name": "codebeacon",
+  "version": "1.0.0",
+  "description": "Make a codebase searchable with code beacons (codebeacon.org manifesto): HOWTO / RULE / TEST comments, spec-bound business rules, a zero-dependency checker for CI, and Claude guidance to place and maintain beacons.",
+  "author": {
+    "name": "Cedric (ceddup)"
+  },
+  "homepage": "https://codebeacon.org",
+  "repository": "https://gitlab.com/ceddup/codebeacon",
+  "license": "MIT",
+  "keywords": [
+    "codebeacon",
+    "beacons",
+    "comments",
+    "searchability",
+    "maintainability",
+    "specifications",
+    "linter"
+  ]
+}
