@@ -25,7 +25,7 @@ zero-dependency checker you copy into your repository so CI enforces the rules w
 From a marketplace (the repository is its own marketplace):
 
 ```
-claude plugin marketplace add https://gitlab.com/ceddup/codebeacon.git
+claude plugin marketplace add https://github.com/cedricddesigns/codebeacon.git
 claude plugin install codebeacon@codebeacon
 ```
 
@@ -100,10 +100,10 @@ checker on this repository. It doubles as a worked example of a spec-bound codeb
 
 ## Example project
 
-[ajapsmssender](https://gitlab.com/ceddup/ajapsmssender) is the reference example: an Android
-SMS gateway (Java) plus its Google Apps Script back end, both listed in `srcDirs`. It has five
-rule groups in `_Specifications/` (English) with a `fr/` translation, `HOWTO` beacons next to
-the `RULE`s, a local copy of the checker and the GitLab CI job from `templates/`.
+[ajapsms](https://github.com/cedricddesigns/ajapsms) is the reference example: an Android SMS gateway
+(Java) plus its Google Apps Script back end, both listed in `srcDirs`. It has five rule groups
+in `_Specifications/` (English) with a `fr/` translation, `HOWTO` beacons next to the `RULE`s,
+a local copy of the checker and the GitHub Actions workflow from `templates/`.
 
 ## Spec files
 

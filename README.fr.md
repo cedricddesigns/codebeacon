@@ -26,7 +26,7 @@ règles sans le plugin.
 Depuis une marketplace (le dépôt est sa propre marketplace) :
 
 ```
-claude plugin marketplace add https://gitlab.com/ceddup/codebeacon.git
+claude plugin marketplace add https://github.com/cedricddesigns/codebeacon.git
 claude plugin install codebeacon@codebeacon
 ```
 
@@ -102,11 +102,10 @@ vérificateur sur ce dépôt. Il sert aussi d'exemple concret de code lié à se
 
 ## Projet exemple
 
-[ajapsmssender](https://gitlab.com/ceddup/ajapsmssender) est l'exemple de référence : une
-passerelle SMS Android (Java) et son back-end Google Apps Script, tous deux listés dans
-`srcDirs`. Cinq groupes de règles dans `_Specifications/` (anglais) avec une traduction `fr/`,
-des balises `HOWTO` à côté des `RULE`, une copie locale du vérificateur et le job GitLab CI
-issu de `templates/`.
+[ajapsms](https://github.com/cedricddesigns/ajapsms) est l'exemple de référence : une passerelle SMS
+Android (Java) et son back-end Google Apps Script, tous deux listés dans `srcDirs`. Cinq groupes
+de règles dans `_Specifications/` (anglais) avec une traduction `fr/`, des balises `HOWTO` à côté
+des `RULE`, une copie locale du vérificateur et le workflow GitHub Actions issu de `templates/`.
 
 ## Fichiers de spec
 
