@@ -100,6 +100,14 @@ balises `// TEST` correspondantes, et les règles sont rédigées dans [_Specifi
 (français : [_Specifications/fr/](_Specifications/fr/)). `npm test` lance les tests unitaires, puis le
 vérificateur sur ce dépôt. Il sert aussi d'exemple concret de code lié à ses spécifications.
 
+## Projet exemple
+
+[ajapsmssender](https://gitlab.com/ceddup/ajapsmssender) est l'exemple de référence : une
+passerelle SMS Android (Java) et son back-end Google Apps Script, tous deux listés dans
+`srcDirs`. Cinq groupes de règles dans `_Specifications/` (anglais) avec une traduction `fr/`,
+des balises `HOWTO` à côté des `RULE`, une copie locale du vérificateur et le job GitLab CI
+issu de `templates/`.
+
 ## Fichiers de spec
 
 Un fichier Markdown par groupe de règles, un titre par règle :

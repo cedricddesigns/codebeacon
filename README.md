@@ -98,6 +98,13 @@ matching `// TEST` beacons, and the rules are written in [_Specifications/](_Spe
 (French: [_Specifications/fr/](_Specifications/fr/)). `npm test` runs the unit tests, then the
 checker on this repository. It doubles as a worked example of a spec-bound codebase.
 
+## Example project
+
+[ajapsmssender](https://gitlab.com/ceddup/ajapsmssender) is the reference example: an Android
+SMS gateway (Java) plus its Google Apps Script back end, both listed in `srcDirs`. It has five
+rule groups in `_Specifications/` (English) with a `fr/` translation, `HOWTO` beacons next to
+the `RULE`s, a local copy of the checker and the GitLab CI job from `templates/`.
+
 ## Spec files
 
 One Markdown file per rule group, one heading per rule:
